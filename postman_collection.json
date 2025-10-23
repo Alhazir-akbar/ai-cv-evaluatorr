@@ -1,0 +1,84 @@
+{
+  "info": {
+    "name": "CV Screening API",
+    "description": "CV Screening System API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/health"
+      }
+    },
+    {
+      "name": "2. Upload CV",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/upload/cv",
+        "body": {
+          "mode": "formdata",
+          "formdata": [{"key": "file", "type": "file", "src": "cv.pdf"}]
+        }
+      }
+    },
+    {
+      "name": "3. Upload Project",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/upload/project",
+        "body": {
+          "mode": "formdata",
+          "formdata": [{"key": "file", "type": "file", "src": "project.pdf"}]
+        }
+      }
+    },
+    {
+      "name": "4. List Documents",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/documents"
+      }
+    },
+    {
+      "name": "5. Get Document",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/documents/{{cv_id}}"
+      }
+    },
+    {
+      "name": "6. Create Evaluation",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/evaluate",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"cv_document_id\": \"{{cv_id}}\", \"project_document_id\": \"{{project_id}}\"}"
+        }
+      }
+    },
+    {
+      "name": "7. Get Job Status",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/evaluate/{{job_id}}/status"
+      }
+    },
+    {
+      "name": "8. Get Result",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/evaluate/{{job_id}}/result"
+      }
+    }
+  ]
+}

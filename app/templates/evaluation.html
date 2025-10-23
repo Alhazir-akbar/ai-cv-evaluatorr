@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV Screening Evaluation</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <h1>CV Screening Automation</h1>
+        <nav>
+          <a href="/" class="active">Evaluation</a>
+          <a href="/vector">Vector Screening</a>
+          <a href="/docs-page">API Docs</a>
+          <a href="/docs" target="_blank">Swagger</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="split-container">
+      <!-- Left Panel: Upload & Results -->
+      <div class="left-panel">
+        <section class="panel-section">
+          <h2>📤 Upload Documents</h2>
+          <form id="uploadForm">
+            <div class="form-group">
+              <label for="cvFile">CV Document (PDF)</label>
+              <input type="file" id="cvFile" accept=".pdf" required />
+              <span class="file-info" id="cvFileInfo"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="projectFile">Project Report (PDF)</label>
+              <input type="file" id="projectFile" accept=".pdf" required />
+              <span class="file-info" id="projectFileInfo"></span>
+            </div>
+
+            <button type="submit" id="uploadBtn" class="btn btn-primary">
+              Upload & Start Evaluation
+            </button>
+          </form>
+
+          <div id="uploadStatus" class="status-message"></div>
+        </section>
+
+        <section
+          class="panel-section"
+          id="jobStatusSection"
+          style="display: none"
+        >
+          <h2>⏳ Job Status</h2>
+          <div class="status-card">
+            <div class="status-row">
+              <span class="label">Job ID:</span>
+              <span id="jobId" class="value mono">-</span>
+            </div>
+            <div class="status-row">
+              <span class="label">Status:</span>
+              <span id="jobStatus" class="value status-badge">-</span>
+            </div>
+            <div class="status-row">
+              <span class="label">Stage:</span>
+              <span id="jobStage" class="value">-</span>
+            </div>
+            <div class="status-row">
+              <span class="label">Progress:</span>
+              <div class="progress-bar">
+                <div id="progressBar" class="progress-fill"></div>
+                <span id="progressText" class="progress-text">0%</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="panel-section"
+          id="resultsSection"
+          style="display: none"
+        >
+          <h2>Evaluation Results</h2>
+          <div class="results-card">
+            <div class="result-header">
+              <h3>Overall Assessment</h3>
+              <span id="recommendation" class="recommendation-badge">-</span>
+            </div>
+
+            <div class="result-scores">
+              <div class="score-item">
+                <span class="score-label">CV Match Rate</span>
+                <span id="cvScore" class="score-value">-</span>
+              </div>
+              <div class="score-item">
+                <span class="score-label">Project Score</span>
+                <span id="projectScore" class="score-value">-</span>
+              </div>
+            </div>
+
+            <div class="result-detail">
+              <h4>CV Feedback</h4>
+              <p id="cvFeedback">-</p>
+            </div>
+
+            <div class="result-detail">
+              <h4>Project Feedback</h4>
+              <p id="projectFeedback">-</p>
+            </div>
+
+            <div class="result-detail">
+              <h4>Summary</h4>
+              <p id="overallSummary">-</p>
+            </div>
+
+            <div class="result-meta">
+              <small>
+                Processing Time: <span id="processingTime">-</span>s | Tokens:
+                <span id="tokensUsed">-</span> | Cost: $<span id="totalCost"
+                  >-</span
+                >
+              </small>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Panel: Live Logs -->
+      <div class="right-panel">
+        <section class="panel-section logs-section">
+          <div class="logs-header">
+            <h2>📜 Live Logs</h2>
+            <div class="logs-controls">
+              <span id="logCount" class="log-count">0 entries</span>
+            </div>
+          </div>
+          <div id="logsContainer" class="logs-container">
+            <div class="log-placeholder">Waiting for logs...</div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="/static/js/main.js"></script>
+  </body>
+</html>

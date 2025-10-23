@@ -1,0 +1,5 @@
+# Git LFS tracking for wheelhouse (optional)
+# Uncomment if you want to commit wheelhouse to Git with LFS
+
+# wheelhouse/*.whl filter=lfs diff=lfs merge=lfs -text
+# wheelhouse/*.tar.gz filter=lfs diff=lfs merge=lfs -text
